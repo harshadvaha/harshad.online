@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Resume · Harshad Vaghasiya</title>
+  <meta name="description" content="Resume of Harshad Vaghasiya: Revenue Growth Management consultant at NielsenIQ. Pricing strategy, promotion optimization and Price Pack Architecture for global FMCG brands.">
+  <meta name="theme-color" content="#ECE9E1">
+  <meta property="og:title" content="Harshad Vaghasiya · Resume">
+  <meta property="og:description" content="Revenue Growth Management · Pricing & Promotion Analytics · 4+ years at NielsenIQ">
+  <meta property="og:image" content="https://harshad.online/assets/img/og.jpg">
+  <meta property="og:url" content="https://harshad.online/resume/">
+  <link rel="canonical" href="https://harshad.online/resume/">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/resume.css">
+</head>
+<!--
+  RESUME VIEWER (/resume/) — the link to paste where an application asks for a resume link.
+  It shows /assets/files/resume-print.html, the same A4 sheet the PDF is printed from,
+  so the page and the PDF always match /content/resume.js. No extra text to keep in sync.
+-->
+<body class="day resume-view">
+  <header class="topbar">
+    <a class="home" href="../work/" aria-label="Open the full site"><span class="dot"></span>Harshad Vaghasiya</a>
+    <div class="actions">
+      <button class="btn line" id="print" type="button"><span data-icon="print"></span><span class="hide-s">Print</span></button>
+      <a class="btn solid" id="pdf" href="../assets/files/Harshad-Vaghasiya-Resume.pdf" download><span data-icon="download"></span><span>Download<span class="hide-s"> PDF</span></span></a>
+    </div>
+  </header>
+
+  <main class="desk">
+    <p class="mono note">Resume · 1 page · A4</p>
+    <div class="paper" id="paper">
+      <iframe id="sheet" src="../assets/files/resume-print.html" title="Resume of Harshad Vaghasiya" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <p class="mono note below">
+      <a href="../work/">See the full site <i data-icon="arrow"></i></a>
+    </p>
+  </main>
+
+  <script src="../content/resume.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script>
+  (function () {
+    // Size of an A4 sheet at screen resolution (210 × 297 mm at 96 dpi)
+    const W = 794, H = 1123;
+    const paper = document.getElementById('paper'), sheet = document.getElementById('sheet');
+    const pdf = document.getElementById('pdf');
+    if (window.RESUME && RESUME.pdf) pdf.href = RESUME.pdf;
+
+    // Fit the sheet to the screen width; never larger than 100 %.
+    function fit() {
+      const room = Math.min(document.documentElement.clientWidth - 2 * Math.max(12, Math.min(48, innerWidth * .04)), W);
+      const s = room / W;
+      paper.style.width = W * s + 'px';
+      paper.style.height = H * s + 'px';
+      sheet.style.transform = `scale(${s})`;
+    }
+    addEventListener('resize', fit); fit();
+
+    // Links inside the sheet open in the main window, not inside the frame
+    sheet.addEventListener('load', () => {
+      try { sheet.contentDocument.querySelectorAll('a').forEach(a => { a.target = '_top'; }); } catch (e) {}
+      paper.classList.add('ready');
+    });
+
+    // Print the sheet itself (same as the PDF), not this page
+    document.getElementById('print').addEventListener('click', () => {
+      try { sheet.contentWindow.focus(); sheet.contentWindow.print(); } catch (e) { window.open(pdf.href, '_blank'); }
+    });
+  })();
+  </script>
+</body>
+</html>

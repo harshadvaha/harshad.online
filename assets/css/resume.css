@@ -1,0 +1,25 @@
+/* ==========================================================================
+   RESUME VIEWER — /resume/
+   A single A4 sheet on the bone-paper desk, scaled to fit the screen.
+   ========================================================================== */
+.resume-view .topbar { --tb: color-mix(in srgb, var(--day-bg) 95%, transparent); }
+.resume-view .topbar .tb-bg { opacity: 1; }
+.resume-view .hide-s { display: inline; }
+@media (max-width: 560px) { .resume-view .hide-s { display: none; } }
+
+.desk { min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+  padding: calc(max(10px, env(safe-area-inset-top)) + 76px) 12px 56px; }
+.desk .note { color: var(--day-ink-3); margin-bottom: 16px; font-size: 10.5px; }
+.desk .note.below { margin: 22px 0 0; }
+.desk .note a { display: inline-flex; align-items: center; gap: 6px; color: var(--day-ink-2); border-bottom: 1px solid var(--day-line); padding-bottom: 2px; }
+.desk .note a:hover { color: var(--day-ink); border-color: var(--day-ink); }
+.desk .note svg { width: 13px; height: 13px; }
+
+.paper { position: relative; background: #fff; overflow: hidden; border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(22,24,27,.08), 0 12px 32px -8px rgba(22,24,27,.18), 0 40px 80px -40px rgba(22,24,27,.25);
+  opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease-out), transform .8s var(--ease-out); }
+.paper.ready { opacity: 1; transform: none; }
+.paper iframe { position: absolute; top: 0; left: 0; width: 794px; height: 1123px; border: 0; transform-origin: 0 0; background: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .paper { transition: none; transform: none; } }
+@media print { .topbar, .desk .note { display: none; } .desk { padding: 0; } .paper { box-shadow: none; } }

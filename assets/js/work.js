@@ -18,7 +18,7 @@
 
   // ---- Links ----
   ['li-top', 'li-cta'].forEach(id => $(id).href = R.linkedin);
-  ['pdf-top', 'pdf-cta'].forEach(id => $(id).href = R.pdf);
+  $('pdf-cta').href = R.pdf;
   $('mail-cta').href = 'mailto:' + R.email; $('mail-txt').textContent = R.email;
   $('tel-cta').href = 'tel:' + R.phone.replace(/\s/g, ''); $('tel-txt').textContent = R.phone;
 
