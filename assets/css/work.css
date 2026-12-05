@@ -57,8 +57,8 @@ body.work main { padding-top: 120px; }
 .job .role { font-family: var(--f-display); font-size: clamp(26px, 2.6vw, 38px); line-height: 1.05; letter-spacing: -.012em; margin-bottom: 18px; }
 .job ul { display: grid; gap: 11px; }
 .job li { position: relative; padding-left: 26px; color: #34363A; font-size: 16.5px; line-height: 1.55; max-width: 68ch; }
-.job li::before { content: ""; position: absolute; left: 0; top: .78em; width: 12px; height: 1px; background: var(--day-ink-3); transition: width .5s var(--ease-out), background-color .3s; }
-.job li:hover::before { width: 18px; background: var(--sun); }
+.job li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--day-ink-3); transition: transform .4s var(--ease-out), background-color .3s; }
+.job li:hover::before { transform: scale(1.4); background: var(--sun); }
 .job li b { font-weight: 650; color: var(--day-ink); }
 .job .now { display: inline-flex; align-items: center; gap: 7px; color: var(--sun-ink); }
 .job .now::before { background: var(--sun) !important; }
